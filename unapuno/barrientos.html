@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ElectroLab IA: El Despertar de los Circuitos</title>
+    <style>
+        /* --- ESTILOS CSS GENERALES --- */
+        :root {
+            --bg-principal: #0a0b10;
+            --bg-tarjetas: #141622;
+            --azul-electrico: #00d2ff;
+            --verde-neon: #39ff14;
+            --naranja-alerta: #ff6b00;
+            --texto-blanco: #ffffff;
+            --texto-gris: #a0a5c0;
+            --robot-cyan: #00ffcc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-principal);
+            color: var(--texto-blanco);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- NAVBAR --- */
+        header {
+            background-color: rgba(20, 22, 34, 0.95);
+            border-bottom: 2px solid var(--azul-electrico);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            font-size: 1.5rem;
+            color: var(--azul-electrico);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        nav a {
+            color: var(--texto-gris);
+            text-decoration: none;
+            margin-left: 1.5rem;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--verde-neon);
+        }
+
+        /* --- SECCIÓN HERO (INICIO) CON ROBOT INTEGRADO --- */
+        .hero {
+            padding: 5rem 2rem;
+            background: radial-gradient(circle at center, #1a1e36 0%, var(--bg-principal) 70%);
+            border-bottom: 1px solid #222741;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .hero-text {
+            text-align: left;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            line-height: 1.2;
+        }
+
+        .hero h2 span {
+            color: var(--azul-electrico);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--texto-gris);
+            margin-bottom: 2rem;
+        }
+
+        .btn-mision {
+            background: transparent;
+            color: var(--verde-neon);
+            border: 2px solid var(--verde-neon);
+            padding: 0.8rem 2rem;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(57, 255, 20, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .btn-mision:hover {
+            background: var(--verde-neon);
+            color: var(--bg-principal);
+            box-shadow: 0 0 25px rgba(57, 255, 20, 0.6);
+            transform: scale(1.05);
+        }
+
+        /* --- SECCIÓN ROBOT ANIMADO CSS --- */
+        .robot-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .bubble {
+            position: relative;
+            background: var(--robot-cyan);
+            color: #0a0a14;
+            font-size: 20px;
+            font-weight: bold;
+            padding: 15px 25px;
+            border-radius: 20px;
+            box-shadow: 0 0 20px rgba(0, 255, 204, 0.4);
+            margin-bottom: 30px;
+            animation: float 3s infinite ease-in-out;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+
+        .bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 12px 12px 0;
+            border-style: solid;
+            border-color: var(--robot-cyan) transparent;
+            display: block;
+            width: 0;
+        }
+
+        .robot {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: float 4s infinite ease-in-out;
+        }
+
+        .head {
+            width: 120px;
+            height: 90px;
+            background: #e0e0e0;
+            border-radius: 20px;
+            position: relative;
+            border: 4px solid #333;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 0 10px;
+            box-sizing: border-box;
+            box-shadow: 0 8px 0 #b3b3b3;
+            z-index: 2;
+        }
+
+        .antenna {
+            width: 8px;
+            height: 25px;
+            background: #333;
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .antenna::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -4px;
+            width: 16px;
+            height: 16px;
+            background: var(--robot-cyan);
+            border-radius: 50%;
+            box-shadow: 0 0 15px var(--robot-cyan);
+            animation: blink 1s infinite alternate;
+        }
+
+        .eye {
+            width: 25px;
+            height: 25px;
+            background: var(--azul-electrico);
+            border-radius: 50%;
+            box-shadow: 0 0 15px var(--azul-electrico);
+            animation: eyeBlink 4s infinite;
+        }
+
+        .neck {
+            width: 30px;
+            height: 15px;
+            background: #777;
+            border: 4px solid #333;
+            margin-top: -2px;
+            z-index: 1;
+        }
+
+        /* --- ANIMACIONES --- */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes blink {
+            from { opacity: 0.4; }
+            to { opacity: 1; box-shadow: 0 0 25px var(--robot-cyan); }
+        }
+
+        @keyframes eyeBlink {
+            0%, 100% { transform: scaleY(1); }
+            5%, 95% { transform: scaleY(1); }
+            50% { transform: scaleY(0.1); }
+        }
+
+        /* --- CONTENEDORES Y TITULOS --- */
+        .container {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .titulo-seccion {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            border-left: 5px solid var(--azul-electrico);
+            padding-left: 1rem;
+        }
+
+        /* --- ACERCA DEL TEMA --- */
+        .acerca-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .sabias-que {
+            background: var(--bg-tarjetas);
+            padding: 2rem;
+            border-radius: 8px;
+            border-top: 4px solid var(--naranja-alerta);
+        }
+
+        .sabias-que h4 {
+            color: var(--naranja-alerta);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        /* --- CONTENIDOS (GRID) --- */
+        .contenido-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .tarjeta-tema {
+            background-color: var(--bg-tarjetas);
+            border: 1px solid #222741;
+            border-radius: 8px;
+            padding: 1.5rem;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .tarjeta-tema:hover {
+            transform: translateY(-5px);
+            border-color: var(--azul-electrico);
+        }
+
+        .tarjeta-tema h3 {
+            color: var(--azul-electrico);
+            margin-bottom: 1rem;
+        }
+
+        /* --- ACTIVIDADES INTERACTIVAS --- */
+        .actividades-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .actividad-box {
+            background: var(--bg-tarjetas);
+            padding: 2rem;
+            border-radius: 8px;
+            border: 1px solid #0a2ddd;
+        }
+
+        .actividad-box h3 {
+            margin-bottom: 1rem;
+            color: var(--verde-neon);
+        }
+
+        /* Simulador Ley de Ohm */
+        .simulador {
+            margin-top: 1rem;
+        }
+
+        .control-sim {
+            margin-bottom: 1rem;
+        }
+
+        .control-sim label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--texto-gris);
+        }
+
+        .control-sim input[type="range"] {
+            width: 100%;
+            accent-color: var(--azul-electrico);
+        }
+
+        .resultado-sim {
+            background: var(--bg-principal);
+            padding: 1rem;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: 1px dashed var(--azul-electrico);
+        }
+
+        /* Juego de Parejas y Trivia */
+        .opciones-trivia {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-opcion {
+            background: #222741;
+            color: var(--texto-blanco);
+            border: none;
+            padding: 0.8rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-opcion:hover {
+            background: var(--azul-electrico);
+            color: var(--bg-principal);
+        }
+
+        /* --- CHATBOT FLOTANTE --- */
+        .chatbot-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 350px;
+            height: 450px;
+            background: var(--bg-tarjetas);
+            border: 2px solid var(--azul-electrico);
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 210, 255, 0.3);
+            display: none;
+            flex-direction: column;
+            z-index: 1000;
+        }
+
+        .chatbot-header {
+            background: var(--azul-electrico);
+            color: var(--bg-principal);
+            padding: 1rem;
+            font-weight: bold;
+            border-top-left-radius: 8px;
+            border-top-right-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chatbot-close {
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .chatbot-messages {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .msg {
+            max-width: 80%;
+            padding: 0.6rem 1rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+
+        .msg.bot {
+            background: #222741;
+            color: var(--texto-blanco);
+            align-self: flex-start;
+            border-left: 3px solid var(--verde-neon);
+        }
+
+        .msg.user {
+            background: var(--azul-electrico);
+            color: var(--bg-principal);
+            align-self: flex-end;
+        }
+
+        .chatbot-input-area {
+            display: flex;
+            border-top: 1px solid #222741;
+            padding: 0.5rem;
+        }
+
+        .chatbot-input-area input {
+            flex: 1;
+            background: var(--bg-principal);
+            border: 1px solid #222741;
+            color: var(--texto-blanco);
+            padding: 0.5rem;
+            border-radius: 4px;
+            outline: none;
+        }
+
+        .chatbot-input-area button {
+            background: var(--azul-electrico);
+            border: none;
+            color: var(--bg-principal);
+            padding: 0 1rem;
+            margin-left: 0.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .chatbot-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--azul-electrico);
+            color: var(--bg-principal);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.8rem;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(0, 210, 255, 0.5);
+            z-index: 1000;
+            transition: transform 0.3s;
+        }
+
+        .chatbot-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--texto-gris);
+            border-top: 1px solid #222741;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero-container, .acerca-grid, .actividades-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero-text {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>⚡ ElecTRONICA</h1>
+        <nav>
+            <a href="#inicio">Inicio</a>
+            <a href="#temas">Contenidos</a>
+            <a href="#desafios">Desafíos</a>
+        </nav>
+    </header>
+
+    <section id="inicio" class="hero">
+        <div class="hero-container">
+            <div class="hero-text">
+                <h2>usa la tecnología, <br><span>¡Aprende a dominarla! </span></h2>
+                <p><strong>Docente: ELOY ASTETE BARRIENTOS</strong><br>
+                Conviértete en el arquitecto del hardware del futuro. Explora circuitos, rompe códigos y despierta la inteligencia artificial en tus proyectos de electrónica.</p>
+                <button class="btn-mision" onclick="document.getElementById('temas').scrollIntoView({behavior: 'smooth'});">Iniciar Misión Electrónica</button>
+            </div>
+            
+            <div class="robot-section">
+                <div class="bubble">¡Bienvenidos a ElectroLab IA!</div>
+                <div class="robot">
+                    <div class="head">
+                        <div class="antenna"></div>
+                        <div class="eye"></div>
+                        <div class="eye"></div>
+                    </div>
+                    <div class="neck"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container">
+        <h2 class="titulo-seccion">La Electrónica nos rodea</h2>
+        <div class="acerca-grid">
+            <div>
+                <p>Desde el smartphone en tu bolsillo hasta los robots exploradores en Marte, la electrónica es el lenguaje oculto que da vida a las máquinas modernas. En esta unidad, aprenderás a controlar el flujo de la energía y a construir soluciones tecnológicas con tus propias manos.</p>
+            </div>
+            <div class="sabias-que">
+                <h4>💡 ¿Sabías que...?</h4>
+                <p>¡El procesador de una computadora actual contiene miles de millones de transistores miniaturizados en un espacio del tamaño de una uña! Todo se rige por los mismos principios básicos que aprenderás aquí.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="temas" class="container">
+        <h2 class="titulo-seccion">Módulos de Aprendizaje</h2>
+        <div class="contenido-grid">
+            
+            <div class="tarjeta-tema">
+                <h3>1. El Imperio de los Electrones</h3>
+                <p>Descubre las 3 magnitudes fundamentales: Voltaje (fuerza), Corriente (flujo) y Resistencia (oposición). La base de todo circuito eléctrico.</p>
+                <img src="e:\unapuno\El Imperio.png.png" alt="El Imperio de los Electrones" style="width:100%; margin-top:1rem; border-radius:4px;">
+            </div>
+
+            <div class="tarjeta-tema">
+                <h3>2. Guardianes del Circuito</h3>
+                <p>Aprende a identificar y usar los componentes pasivos indispensables: Resistencias fijas, potenciómetros y condensadores.</p>
+                <img src="e:\unapuno\Guardianes del Circuito.png.png" alt="Guardianes del Circuito" style="width:100%; margin-top:1rem; border-radius:4px;">
+            </div>
+
+            <div class="tarjeta-tema">
+                <h3>3. Los Semiconductores</h3>
+                <p>Entra al mundo de los componentes activos. Domina el funcionamiento del Diodo LED para emitir luz y el Transistor como interruptor inteligente.</p>
+                <img src="e:\unapuno\Los Semiconductores.png.png" alt="Los Semiconductores" style="width:100%; margin-top:1rem; border-radius:4px;">
+            </div>
+
+            <div class="tarjeta-tema">
+                <h3>4. El Laboratorio Virtual</h3>
+                <p>Lleva la teoría a la práctica de forma segura. Conexión en Protoboard y mediciones con el Multímetro Digital.</p>
+                <img src="e:\unapuno\El Laboratorio Virtual.png.png" alt="El Laboratorio Virtual" style="width:100%; margin-top:1rem; border-radius:4px;">
+            </div>
+
+        </div>
+    </section>
+
+    <section id="desafios" class="container">
+        <h2 class="titulo-seccion">DESAFIO PARA EL ESTUDIANTE</h2>
+        <div class="actividades-grid">
+
+            <div class="actividad-box">
+                <h3>Reto 1: LEY DE OHM</h3>
+                <p>Mueve las barras para cambiar el Voltaje (V) y la Resistencia (R). ¡Observa cómo cambia dinámicamente la Corriente (I) por la fórmula I = V / R!</p>
+                <div class="simulador">
+                    <div class="control-sim">
+                        <label id="lbl-v">Voltaje: 5 V</label>
+                        <input type="range" id="slider-v" min="1" max="20" value="5" oninput="calcularOhm()">
+                    </div>
+                    <div class="control-sim">
+                        <label id="lbl-r">Resistencia: 100 Ω</label>
+                        <input type="range" id="slider-r" min="10" max="1000" step="10" value="100" oninput="calcularOhm()">
+                    </div>
+                    <div class="resultado-sim" id="resultado-ohm">
+                        Intensidad de Corriente (I) = 0.050 A (50 mA)
+                    </div>
+                    <video src="e:\unapuno\La Ley de Ohm - Charly Labs (720p, h264).mp4" width="100%" controls style="margin-top:1rem; border-radius:5px;"> </video>
+                </div>
+            </div>
+
+            <div class="actividad-box">
+                <h3>Reto 2: RETO PARA EL ESTUDIANTE</h3>
+                <p>Pregunta: ¿Qué componente debes conectar SIEMPRE junto a un diodo LED para evitar que se queme en un circuito de 12V?</p>
+                <div class="opciones-trivia">
+                    <button class="btn-opcion" onclick="responderLed(false)">Un Condensador</button>
+                    <button class="btn-opcion" onclick="responderLed(true)">Una Resistencia</button>
+                    <button class="btn-opcion" onclick="responderLed(false)">Un Transistor</button>
+                    <button class="btn-opcion" onclick="responderLed(false)">Un Interruptor</button>
+                </div>
+                <p>Pregunta: ¿Qué componente almacena voltaje temporalmente?</p>
+                <div class="opciones-trivia">
+                    <button class="btn-opcion" onclick="responderVoltaje(false)">Una Bobina</button>
+                    <button class="btn-opcion" onclick="responderVoltaje(false)">Un Diodo</button>
+                    <button class="btn-opcion" onclick="responderVoltaje(false)">Una Batería</button>
+                    <button class="btn-opcion" onclick="responderVoltaje(true)">Un Condensador electrolítico</button>
+                </div>
+                <p>Pregunta: ¿El transistor tiene sus terminales denominados?</p>
+                <div class="opciones-trivia">
+                    <button class="btn-opcion" onclick="responderTransistor(true)">Base Colector Emisor</button>
+                    <button class="btn-opcion" onclick="responderTransistor(false)">Cátodo Ánodo Gate</button>
+                    <button class="btn-opcion" onclick="responderTransistor(false)">Base Conector Emisión</button>
+                    <button class="btn-opcion" onclick="responderTransistor(false)">Conexión Base Emisor</button>
+                </div>
+            </div>
+
+            <div class="actividad-box">
+                <h3>Reto 3: El CIRCUITO ABIERTO</h3>
+                <p>Acabas de armar un proyecto en el protoboard, alimentas con 5 voltios pero el diodo LED no enciende. ¿Qué es lo primero que debes comprobar con prioridad?</p>
+                <div class="opciones-trivia">
+                    <button class="btn-opcion" onclick="alert('🔋 Podría ser, pero hay algo más común en componentes polares. ¡Intenta otra vez!')">Que la batería tenga carga</button>
+                    <button class="btn-opcion" onclick="alert('⚡ ¡Exacto! Si el LED está invertido (ánodo y cátodo al revés), bloqueará el paso de la corriente y no encenderá.')">La polaridad del LED</button>
+                </div>
+                <p>Acabas de armar un circuito eléctrico, alimentas con 12 voltios. ¿Qué partes lo conforman?</p>
+                <div class="opciones-trivia">
+                    <button class="btn-opcion" onclick="alert('🔋 Puede ser, cables interruptor batería entre otros. ¡Intenta otra vez!')">Solamente conforman 3 componentes</button>
+                    <button class="btn-opcion" onclick="alert('⚡ ¡Correcto! Batería, cables, interruptor y carga.')">Los 4 componentes</button>
+                </div>
+                <p>La función de un interruptor cerrado. ¿Es dejar que la corriente eléctrica fluya con facilidad?</p>
+                <div class="opciones-trivia">
+                    <button class="btn-opcion" onclick="alert('🔋 Puede ser, se tendría que comprobarlo')">Que la carga no funcione</button>
+                    <button class="btn-opcion" onclick="alert('⚡ ¡Exacto! El interruptor cerrado deja pasar libremente la corriente eléctrica.')">Circula normalmente la corriente</button>
+                </div>
+                <p>Qué sucede cuando el interruptor está abierto. ¿Deja pasar la corriente eléctrica libremente o se opone al paso de la corriente eléctrica?</p>
+                <div class="opciones-trivia">
+                    <button class="btn-opcion" onclick="alert('🔋 Podría ser, pero hay algo más común en componentes polares. ¡Intenta otra vez!')">Que no son necesarios en un circuito eléctrico</button>
+                    <button class="btn-opcion" onclick="alert('⚡ ¡Exacto! Si el interruptor está abierto, no hay paso de corriente eléctrica.')">No hay circulación de la corriente eléctrica</button>
+                </div>
+                <p>Qué sucede con una lámpara conectada a un circuito abierto. ¿La lámpara aumenta su brillo porque recibe más energía?</p>
+                <div class="opciones-trivia">
+                    <button class="btn-opcion" onclick="alert('🔋 Podría ser, pero existe la corriente eléctrica. ¡Intenta otra vez!')">Que la lámpara enciende normal</button>
+                    <button class="btn-opcion" onclick="alert('⚡ ¡Correcto! La lámpara no enciende porque no recibe corriente eléctrica.')">La lámpara no enciende</button>
+                </div>
+            </div>
+
+            <div class="actividad-box">
+                <h3>Reto 4: DESCIFRA EL VALOR DE RESISTENCIA</h3>
+                <p>Si una resistencia tiene las bandas de colores: Marrón, Negro, Marrón y Dorado, ¿Cuál es su valor total?</p>
+                <div class="opciones-trivia">
+                    <button class="btn-opcion" onclick="alert('❌ Incorrecto. Recuerda que la tercera banda es el multiplicador de ceros.')">10 Ω</button>
+                    <button class="btn-opcion" onclick="alert('🎉 ¡Excelente! Marrón, Negro, Marrón equivale a 100 Ohmios.')">100 Ω</button>
+                </div>
+                <p>Si una resistencia tiene las bandas de colores: Amarillo, Violeta, Marrón y Dorado, ¿Cuál es su valor total?</p>
+                <div class="opciones-trivia">
+                    <button class="btn-opcion" onclick="alert('❌ Incorrecto. Recuerda que la tercera banda es el multiplicador de ceros.')">47 Ω</button>
+                    <button class="btn-opcion" onclick="alert('🎉 ¡Excelente! Amarillo, Violeta, Marrón equivale a 470 Ohmios.')">470 Ω</button>
+                </div>
+                <p>Si una resistencia tiene las bandas de colores: Rojo, Rojo, Negro y Dorado, ¿Cuál es su valor total?</p>
+                <div class="opciones-trivia">
+                    <button class="btn-opcion" onclick="alert('❌ Incorrecto. Recuerda que la tercera banda es el multiplicador de ceros.')">220 Ω</button>
+                    <button class="btn-opcion" onclick="alert('🎉 ¡Excelente! Rojo, Rojo, Negro equivale a 22 Ohmios.')">22 Ω</button>
+                </div>
+                <p>Si una resistencia tiene las bandas de colores: Marrón, Negro, Amarillo y Dorado, ¿Cuál es su valor total?</p>
+                <div class="opciones-trivia">
+                    <button class="btn-opcion" onclick="alert('❌ Incorrecto. Recuerda que la tercera banda es el multiplicador de ceros.')">1000 Ω</button>
+                    <button class="btn-opcion" onclick="alert('🎉 ¡Excelente! Marrón, Negro, Amarillo equivale a 100K Ohmios.')">100K Ω</button>
+                </div>
+                <p>Si una resistencia tiene las bandas de colores: Rojo, Violeta, Naranja y Dorado, ¿Cuál es su valor total?</p>
+                <div class="opciones-trivia">
+                    <button class="btn-opcion" onclick="alert('❌ Incorrecto. Recuerda que la tercera banda es el multiplicador de ceros.')">2200 Ω</button>
+                    <button class="btn-opcion" onclick="alert('🎉 ¡Excelente! Rojo, Violeta, Naranja equivale a 27K Ohmios.')">27K Ω</button>
+                </div> 
+                <video src="e:\unapuno\Resistencias： Código de Colores - Charly Labs (1080p, h264).mp4" width="100%" controls style="margin-top:1rem; border-radius:5px;"> </video>
+            </div>
+
+        </div>
+    </section>
+
+    <div class="chatbot-toggle" onclick="toggleChatbot()">🤖</div>
+
+    <div class="chatbot-container" id="chat-box">
+        <div class="chatbot-header">
+            <span>Volt-E: Asistente Técnico</span>
+            <span class="chatbot-close" onclick="toggleChatbot()">×</span>
+        </div>
+        <div class="chatbot-messages" id="chat-messages">
+            <div class="msg bot">¡Hola! Soy Eloy, tu tutor con Inteligencia Artificial. ¿Tienes dudas sobre leyes o componentes? ¡Escríbeme o usa un acceso rápido!</div>
+        </div>
+        <div style="padding:0.5rem; display:flex; gap:0.3rem; flex-wrap:wrap; background:#1a1e36;">
+            <button style="font-size:0.75rem; padding:0.2rem; cursor:pointer;" onclick="preguntaRapida('¿Qué pasa si conecto un LED directo?')">Led directo</button>
+            <button style="font-size:0.75rem; padding:0.2rem; cursor:pointer;" onclick="preguntaRapida('¿Qué es el Protoboard?')">Protoboard</button>
+        </div>
+        <div class="chatbot-input-area">
+            <input type="text" id="chat-input" placeholder="Pregúntame algo..." onkeypress="if(event.key === 'Enter') enviarMensaje()">
+            <button onclick="enviarMensaje()">Enviar</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 ElectroLab IA - Desarrollado para el Área de Educación para el Trabajo (EPT - Electrónica)</p>
+    </footer>
+
+    <script>
+        // 1. LÓGICA SIMULADOR LEY DE OHM
+        function calcularOhm() {
+            const v = parseFloat(document.getElementById('slider-v').value);
+            const r = parseFloat(document.getElementById('slider-r').value);
+            
+            document.getElementById('lbl-v').innerText = `Voltaje: ${v} V`;
+            document.getElementById('lbl-r').innerText = `Resistencia: ${r} Ω`;
+            
+            const i = v / r;
+            let resultadoTexto = "";
+            
+            if (i >= 1) {
+                resultadoTexto = `Intensidad de Corriente (I) = ${i.toFixed(3)} A`;
+            } else {
+                resultadoTexto = `Intensidad de Corriente (I) = ${i.toFixed(3)} A (${(i * 1000).toFixed(0)} mA)`;
+            }
+            
+            document.getElementById('resultado-ohm').innerText = resultadoTexto;
+        }
+
+        // 2. LÓGICA TRIVIA (Separadas por función única para evitar sobreescritura)
+        function responderLed(esCorrecto) {
+            if (esCorrecto) {
+                alert("🎉 ¡Excelente respuesta! La resistencia limita la corriente protegiendo al LED de quemarse.");
+            } else {
+                alert("❌ Oh, estuviste cerca. Recuerda qué componente ejerce oposición al paso de corriente extrema.");
+            }
+        }
+
+        function responderVoltaje(esCorrecto) {
+            if (esCorrecto) {
+                alert("🎉 ¡Excelente respuesta! El condensador o capacitor es el componente que almacena voltaje.");
+            } else {
+                alert("❌ Oh, estuviste cerca. Recuerda qué componente almacena temporalmente el voltaje.");
+            }    
+        }
+
+        function responderTransistor(esCorrecto) {
+            if (esCorrecto) {
+                alert("🎉 ¡Excelente respuesta! BASE COLECTOR y EMISOR.");
+            } else {
+                alert("❌ Oh, estuviste cerca. Recuerda cómo se denominan los terminales del transistor.");
+            }
+        }
+
+        // 3. INTERFAZ MOSTRAR/OCULTAR CHATBOT
+        function toggleChatbot() {
+            const chat = document.getElementById('chat-box');
+            if (chat.style.display === 'none' || chat.style.display === '') {
+                chat.style.display = 'flex';
+            } else {
+                chat.style.display = 'none';
+            }
+        }
+
+        // 4. LÓGICA DEL CHATBOT VOLT-E
+        function enviarMensaje() {
+            const input = document.getElementById('chat-input');
+            const texto = input.value.trim();
+            if (texto === "") return;
+
+            agregarMensaje(texto, 'user');
+            input.value = "";
+
+            setTimeout(() => {
+                const respuestaBot = procesarPregunta(texto);
+                agregarMensaje(respuestaBot, 'bot');
+            }, 600);
+        }
+
+        function preguntaRapida(textoPregunta) {
+            agregarMensaje(textoPregunta, 'user');
+            setTimeout(() => {
+                const respuestaBot = procesarPregunta(textoPregunta);
+                agregarMensaje(respuestaBot, 'bot');
+            }, 500);
+        }
+
+        function agregarMensaje(texto, remitente) {
+            const contenedor = document.getElementById('chat-messages');
+            const div = document.createElement('div');
+            div.classList.add('msg', remitente);
+            div.innerText = texto;
+            contenedor.appendChild(div);
+            contenedor.scrollTop = contenedor.scrollHeight;
+        }
+
+        function procesarPregunta(pregunta) {
+            const p = pregunta.toLowerCase();
+            
+            if (p.includes("led") && p.includes("directo") || p.includes("sin resistencia")) {
+                return "¡Puff! 💥 Corres el riesgo de quemar el LED de inmediato. La corriente del circuito superará el límite del componente. ¿Quieres que recalculemos los valores en el simulador?";
+            }
+            if (p.includes("protoboard") || p.includes("placa de pruebas")) {
+                return "El protoboard es tu lienzo de pruebas. Tiene pistas conductoras internas: las líneas largas de los extremos se usan para energía (+ y -) y las filas del centro se conectan en vertical.";
+            }
+            if (p.includes("ohm") || p.includes("formula")) {
+                return "La Ley de Ohm es la clave de todo: V = I x R. Si necesitas saber la corriente, divide el Voltaje entre la Resistencia. ¡Usa el simulador de la izquierda para comprobarlo en tiempo real!";
+            }
+            if (p.includes("hola") || p.includes("buenos dias")) {
+                return "¡Hola futuro ingeniero/a! Pregúntame lo que necesites sobre componentes, protoboards o cálculos de circuitos.";
+            }
+            
+            return "Interesante pregunta. Recuerda que en electrónica todo depende del camino que tomen los electrones. ¿Tiene que ver con resistencia, voltaje o con cómo se conecta en el protoboard?";
+        }
+    </script>
+</body>
+</html>
